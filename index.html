@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Qua Bài Giảng - Ngài Xá Lợi Phất và Mục Kiền Liên Theo Phật</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f7f3e9;
+            color: #3e3a35;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid #8e9e7b;
+        }
+
+        h1 {
+            font-family: 'Lora', serif;
+            color: #4a5c3e;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .source {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .section-title {
+            font-family: 'Lora', serif;
+            font-size: 1.3em;
+            color: #c0392b;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .text-content {
+            font-size: 1.1em;
+            text-align: justify;
+            background-color: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #bdc3c7;
+        }
+
+        /* Nút Toggle */
+        .btn-toggle {
+            display: block;
+            width: 100%;
+            background-color: #8e9e7b;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .btn-toggle:hover {
+            background-color: #6d7b5d;
+        }
+
+        .btn-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 20px;
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .btn-toggle.active {
+            background-color: #c0392b;
+        }
+
+        .btn-toggle.active::after {
+            transform: rotate(180deg);
+        }
+
+        /* Nút Phát Âm (Loa) */
+        .btn-speak {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-right: 8px;
+            padding: 0;
+            transition: transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .btn-speak:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-speak:active {
+            transform: scale(0.9);
+        }
+
+        /* Phần nội dung ẩn */
+        .hidden-content {
+            display: none;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vocab-list, .grammar-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .vocab-list li, .grammar-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .vocab-list li:last-child, .grammar-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .vocab-content {
+            flex-grow: 1;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1em;
+        }
+
+        .vocab-ipa {
+            color: #d35400; 
+            font-family: 'Arial', sans-serif; 
+            margin: 0 6px;
+            font-size: 1.05em;
+        }
+
+        .vocab-type {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .grammar-structure {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .example-box {
+            background-color: #f1f8e9;
+            padding: 12px 15px;
+            border-left: 3px solid #8bc34a;
+            margin-top: 8px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+        }
+        
+        .example-en {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .example-vi {
+            color: #555;
+            font-style: italic;
+            display: block;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Ngài Xá Lợi Phất và Mục Kiền Liên Theo Phật</h1>
+    <div class="source">(Trích bài giảng: “Ngài Xá Lợi Phất và Mục Kiền Liên theo Phật- Kể chuyện Đức Phật 08” – TT.TS. Thích Chân Quang – Từ 1:59-4:36)</div>
+
+    <div class="section-title">Nội dung Tiếng Việt</div>
+    <div class="text-content">
+        “Mỗi ngày, thì Đức Phật và những đệ tử của Ngài phải đi vào thành khất thực, thì sáu mươi mấy vị A La Hán lúc đó là Phật bảo đi giáo hóa mười phương, thì có một số người đi đâu mất luôn, có một số người đã quay về với Phật lại, các Ngài không chịu xa Phật, mặc dù Đức Phật dặn đắc đạo rồi thì phải đi khắp nơi để mà giáo hóa chúng sinh, rồi một số vị thương nhớ Phật quá không biết sao cũng quay về ở lại với Phật. Trong đó có Ngài Assaji, là một trong năm anh em Kiều Trần Như, thì Assaji này tuổi lớn hơn Phật, những người mà theo Phật, hầu hạ Phật lúc Phật tu khổ hạnh đều lớn tuổi hơn Phật cả.<br><br>
+        
+        Bây giờ, cái giai đoạn này mới là giai đoạn đặc biệt, Ngài nói về Xá Lợi Phất và Mục Kiền Liên. Ngài Xá Lợi Phất và Mục Kiền Liên đều là những gia đình Bà La Môn giàu có, Ngài Xá Lợi Phất thuộc giai cấp Bà La Môn, còn Ngài Mục Kiền Liên thuộc giai cấp Sát Đế Lợi. Sát Đế Lợi bây giờ ta gọi là giai cấp cán bộ, quan chức, thì bởi vì ba của Ngài Mục Kiền Liên là một lý trưởng, coi một cái làng, cái thôn đó cũng rộng. Còn Ngài Xá Lợi Phất thì gia đình thuộc giai cấp Bà La Môn, Ngài có 3 người em trai, và 3 người em gái, sau này lần lượt những người đó đều xuất gia tu hành và tất cả đều chứng A La Hán, gia đình thật là đặc biệt. Còn Ngài Mục Kiền Liên thì ta không nghe nói nhiều về gia thế, không nghe nói đến việc Ngài hóa độ gia đình mình đắc đạo. Chính vì cái mốc chỗ này, mà sau này ta mới phát sinh ra một câu chuyện Kinh Vu Lan Bồn, là nói rằng mẹ Ngài Mục Kiền Liên mà chống đạo đến nỗi đọa địa ngục, mà Ngài phải rất là vất vả để cứu độ mẹ mình.<br><br>
+
+        Năm mà Đức Phật hóa độ vua Bình Sa, được vua cúng Trúc Lâm Tịnh Xá là năm đó Phật 37 tuổi, còn hai Ngài Xá Lợi Phất và Mục Kiền Liên thì mới chỉ có 25 tuổi, hai Ngài sinh cùng ngày với nhau ở hai ngôi làng khác nhau. Và khi lớn lên một chút, thì vô tình gặp nhau và hai vị đã thương mến nhau như một lời thề từ kiếp nào, là từ đó hai vị cứ gắn bó với nhau mãi, đi đâu cũng đi chơi chung với nhau, học cũng học chung, và trao đổi đạo lý cũng chung. Hai thanh niên này sống rất là lý tưởng, rất là thánh thiện, đó là mẫu người cực kì hiếm hoi giữa cuộc đời. Vì thường thường khi cái tuổi vừa lớn, người ta theo sinh lý hiếu động, họ hay ham vui, ham chơi, nhưng mà hai thanh niên này, giàu có, đông người hầu, người hạ, mà rất là thâm trầm, rất là đạo đức.”
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('english-translation')">📖 Hiển thị Bản dịch Tiếng Anh (English Translation)</button>
+    <div id="english-translation" class="hidden-content">
+        <div class="text-content" style="border-left-color: #3498db; font-family: 'Lora', serif; font-size: 1.15em;">
+            "Every day, the Buddha and His disciples had to go into the city to beg for alms. At that time, the Buddha told the sixty-something Arahants to go and teach in the ten directions. Some of them went away and never returned, while some others came back to the Buddha because they could not bear to be away from Him. Although the Buddha instructed that after attaining enlightenment, they must go everywhere to teach sentient beings, some missed the Buddha so much that they somehow returned to stay with Him. Among them was Venerable Assaji, one of the five ascetic companions of Kondanna. This Assaji was older than the Buddha. In fact, those who followed and served the Buddha when He was practicing asceticism were all older than Him.<br><br>
+
+            Now, this period is a special one. He spoke about Sariputta and Moggallana. Both Venerable Sariputta and Venerable Moggallana came from wealthy families. Venerable Sariputta belonged to the Brahmin caste, while Venerable Moggallana belonged to the Kshatriya caste. The Kshatriya caste is what we now call the cadre or official class, because Moggallana's father was a village chief overseeing a large village. As for Venerable Sariputta, his family belonged to the Brahmin caste. He had three younger brothers and three younger sisters, all of whom later successively ordained and attained Arahantship; a truly special family. As for Venerable Moggallana, we do not hear much about his family background, nor do we hear about him leading his family to enlightenment. It is precisely because of this milestone that later on, the story of the Ullambana Sutra emerged, saying that Moggallana's mother opposed the religion so much that she fell into hell, and he had to work very hard to save her.<br><br>
+
+            The year the Buddha converted King Bimbisara and was offered the Bamboo Grove Monastery, the Buddha was 37 years old, while Venerable Sariputta and Moggallana were only 25. The two Venerables were born on the exact same day in two different villages. When they grew up a bit, they accidentally met and loved each other as if bound by an oath from a past life. From then on, they stuck together forever; wherever they went, they played together, studied together, and discussed ethics together. These two young men lived very idealistic and holy lives. They were extremely rare models of people in the world, because usually, at that coming-of-age, people are driven by hyperactive physiology; they love to have fun and play. But these two young men, despite being wealthy and having many servants, were very profound and moral."
+        </div>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('vocabulary')">📝 Hiển thị Từ vựng (Vocabulary & Pronunciation)</button>
+    <div id="vocabulary" class="hidden-content">
+        <ul class="vocab-list">
+            <li>
+                <button class="btn-speak" onclick="speakText('Beg for alms')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Beg for alms</span> <span class="vocab-ipa">/beɡ fɔːr ɑːmz/</span> <span class="vocab-type">(v phrase)</span>: Đi khất thực.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Asceticism')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Asceticism</span> <span class="vocab-ipa">/əˈsetɪsɪzəm/</span> <span class="vocab-type">(n)</span>: Sự tu khổ hạnh.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Cadre')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Cadre / Official</span> <span class="vocab-ipa">/ˈkædri/</span> - <span class="vocab-ipa">/əˈfɪʃl/</span> <span class="vocab-type">(n)</span>: Cán bộ, quan chức.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Successively')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Successively</span> <span class="vocab-ipa">/səkˈsesɪvli/</span> <span class="vocab-type">(adv)</span>: Lần lượt, kế tiếp nhau.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Milestone')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Milestone</span> <span class="vocab-ipa">/ˈmaɪlstoʊn/</span> <span class="vocab-type">(n)</span>: Cột mốc, dấu mốc.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Oppose')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Oppose</span> <span class="vocab-ipa">/əˈpoʊz/</span> <span class="vocab-type">(v)</span>: Chống đối.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Oath')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Oath</span> <span class="vocab-ipa">/oʊθ/</span> <span class="vocab-type">(n)</span>: Lời thề.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Idealistic')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Idealistic</span> <span class="vocab-ipa">/ˌaɪdiəˈlɪstɪk/</span> <span class="vocab-type">(adj)</span>: Lý tưởng, sống có lý tưởng.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Hyperactive')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Hyperactive</span> <span class="vocab-ipa">/ˌhaɪpərˈæktɪv/</span> <span class="vocab-type">(adj)</span>: Hiếu động, quá hiếu động.
+                </div>
+            </li>
+            <li>
+                <button class="btn-speak" onclick="speakText('Profound')" title="Nghe phát âm">🔊</button>
+                <div class="vocab-content">
+                    <span class="vocab-word">Profound</span> <span class="vocab-ipa">/prəˈfaʊnd/</span> <span class="vocab-type">(adj)</span>: Thâm trầm, sâu sắc.
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <button class="btn-toggle" onclick="toggleSection('grammar')">🌿 Hiển thị Cấu trúc & Ví dụ (Theme: Learning & Study)</button>
+    <div id="grammar" class="hidden-content">
+        <ul class="grammar-list">
+            <li>
+                <span class="grammar-structure">1. Although / Even though + Clause, Clause</span>
+                <em>Mặc dù... nhưng... (Diễn tả sự nhượng bộ, không dùng "but" ở vế sau).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Although the grammar rule was quite complex, the students tried their best to apply it in their essays.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Although the grammar rule was quite complex, the students tried their best to apply it in their essays.</span><br>
+                    <span class="example-vi">Dịch: Mặc dù quy tắc ngữ pháp khá phức tạp, các sinh viên đã cố gắng hết sức để áp dụng nó vào bài luận của mình.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">2. To be bound by + Noun/V-ing</span>
+                <em>Bị ràng buộc, gắn kết bởi điều gì đó.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('The members of the study group were bound by a shared commitment to pass the university entrance exam.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">The members of the study group were bound by a shared commitment to pass the university entrance exam.</span><br>
+                    <span class="example-vi">Dịch: Các thành viên của nhóm học tập được gắn kết bởi một cam kết chung là vượt qua kỳ thi tuyển sinh đại học.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">3. To devote oneself to + V-ing / Noun</span>
+                <em>Cống hiến, dành hết tâm trí/thời gian cho việc gì.</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('He devoted himself to reading classic literature in order to expand his vocabulary and critical thinking.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">He devoted himself to reading classic literature in order to expand his vocabulary and critical thinking.</span><br>
+                    <span class="example-vi">Dịch: Anh ấy đã dành hết tâm trí cho việc đọc văn học cổ điển nhằm mở rộng vốn từ vựng và tư duy phản biện.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">4. It is precisely because + Clause + that + Clause</span>
+                <em>Chính là bởi vì... nên... (Nhấn mạnh nguyên nhân dẫn đến kết quả).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('It is precisely because she practiced speaking English every day that she achieved a high score in the IELTS speaking test.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">It is precisely because she practiced speaking English every day that she achieved a high score in the IELTS speaking test.</span><br>
+                    <span class="example-vi">Dịch: Chính là bởi vì cô ấy luyện nói tiếng Anh mỗi ngày nên cô ấy đã đạt điểm cao trong bài thi nói IELTS.</span>
+                </div>
+            </li>
+            <li>
+                <span class="grammar-structure">5. Instead of + V-ing</span>
+                <em>Thay vì làm gì đó (Dùng để đưa ra một lựa chọn học tập tốt hơn).</em>
+                <div class="example-box">
+                    <button class="btn-speak" onclick="speakText('Instead of playing video games all night, the diligent student spent his weekend preparing for the upcoming science fair.')" title="Nghe phát âm">🔊</button>
+                    <span class="example-en">Instead of playing video games all night, the diligent student spent his weekend preparing for the upcoming science fair.</span><br>
+                    <span class="example-vi">Dịch: Thay vì chơi trò chơi điện tử cả đêm, cậu học sinh chăm chỉ đã dành cuối tuần để chuẩn bị cho hội chợ khoa học sắp tới.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    // Hàm ẩn/hiện nội dung
+    function toggleSection(sectionId) {
+        var content = document.getElementById(sectionId);
+        var btn = event.currentTarget;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+            btn.classList.remove("active");
+        } else {
+            content.style.display = "block";
+            btn.classList.add("active");
+        }
+    }
+
+    // Hàm phát âm tiếng Anh sử dụng Web Speech API
+    function speakText(text) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            
+            var msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US'; 
+            msg.rate = 0.9; 
+            msg.pitch = 1; 
+            
+            window.speechSynthesis.speak(msg);
+        } else {
+            alert("Rất tiếc, trình duyệt của bạn không hỗ trợ tính năng phát âm (Web Speech API). Hãy thử dùng Google Chrome hoặc Safari nhé!");
+        }
+    }
+</script>
+
+</body>
+</html>
